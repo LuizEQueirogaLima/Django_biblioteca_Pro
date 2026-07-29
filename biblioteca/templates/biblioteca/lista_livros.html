@@ -15,6 +15,26 @@
     </nav>
 
     <div class="container">
+
+
+        <!-- Cabeçalho de Autenticação -->
+        {% if user.is_authenticated %}
+        <div class="d-flex justify-content-between align-items-center mb-4 p-3 bg-white rounded shadow-sm border">
+            <div>
+                <span class="text-muted small d-block">Logado como:</span>
+                <strong class="fs-5 text-primary">{{ user.username }}</strong>
+            </div>
+            
+            <!-- Formulário obrigatório de Logout via POST -->
+            <form action="{% url 'logout' %}" method="POST" class="m-0">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline-danger px-4">
+                    Sair do Sistema
+                </button>
+            </form>
+        </div>
+        {% endif %}
+
         <h2 class="mb-4">Acervo Disponível</h2>
         <hr>
         

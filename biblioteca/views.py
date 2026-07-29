@@ -1,5 +1,20 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
+from django.contrib.auth.forms import UserCreationForm
 from .models import Livro
+
+def cadastro_usuario(request):
+    if request.method == 'POST':
+        form = UserCreationForm(request.POST)
+        
+        if form.is_valid():
+            form.save()
+            
+            return redirect('login')
+        
+    else:
+        form = UserCreationForm()
+        
+    return render(request, 'biblioteca/cadastro.html',{'form': form})
 
 def lista_livros(request):
     # Pega os livros cadastrados no banco de dados
